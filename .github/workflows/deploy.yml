@@ -19,12 +19,11 @@ on:
 
 jobs:
   deploy:
-    uses: TechArtists/backend-firebase-function-save-payload/.github/workflows/firebaseFunctionDeploy.yml@8cb8d970ad2c96468951c31d72b554a997a63c9c
+    uses: TechArtists/backend-firebase-function-save-payload/.github/workflows/firebaseFunctionDeploy.yml@main
     with:
       function-name: savePayload
       projects: ${{ inputs.target == 'all' && 'fitnessai-api,allstays-appex,dietbet-staging,stepbet-staging-99260,dietbet-5771b,stepbet-1210' || inputs.target }}
       target-bucket: appex_app_payloads
-      source-ref: 8cb8d970ad2c96468951c31d72b554a997a63c9c
       save-payload-service-accounts: ${{ vars.SAVE_PAYLOAD_SERVICE_ACCOUNTS || '{}' }}
     secrets:
       GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
