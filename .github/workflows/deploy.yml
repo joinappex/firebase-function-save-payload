@@ -2,13 +2,28 @@ name: Deploy Firebase Functions
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: 'Firebase project to deploy to, or all configured projects'
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - fitnessai-api
+          - allstays-appex
+          - dietbet-staging
+          - stepbet-staging-99260
+          - dietbet-5771b
+          - stepbet-1210
 
 jobs:
   deploy:
     uses: TechArtists/backend-firebase-function-save-payload/.github/workflows/firebaseFunctionDeploy.yml@main
     with:
       function-name: savePayload
-      projects: "fitnessai-api,allstays-appex,dietbet-staging,stepbet-staging-99260,dietbet-5771b,stepbet-1210"
+      projects: ${{ inputs.target == 'all' && 'fitnessai-api,allstays-appex,dietbet-staging,stepbet-staging-99260,dietbet-5771b,stepbet-1210' || inputs.target }}
       target-bucket: appex_app_payloads
+      save-payload-service-accounts: ${{ vars.SAVE_PAYLOAD_SERVICE_ACCOUNTS || '{}' }}
     secrets:
       GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
